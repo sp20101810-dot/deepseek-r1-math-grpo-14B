@@ -53,7 +53,7 @@ model = AutoModelForCausalLM.from_pretrained(
     MODEL_ID,
     quantization_config=bnb_config,
     device_map="auto",
-    max_memory={0: "11.5GiB", 1: "7GiB"},
+    max_memory={0: "13GiB", 1: "9.5GiB"},
     torch_dtype=torch.float16,
     trust_remote_code=True,
 )
