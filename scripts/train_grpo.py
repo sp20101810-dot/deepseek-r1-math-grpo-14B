@@ -74,7 +74,7 @@ for param in model.parameters():
         param.data = param.data.to(torch.float32)
 model.print_trainable_parameters()
 
-raw_ds = load_dataset("open-r1/OpenR1-Math-220k", split="train[15000:15200]")
+raw_ds = load_dataset("open-r1/OpenR1-Math-220k", split="train[15000:15150]")
 
 def format_grpo(example):
     return {
@@ -91,6 +91,8 @@ train_ds = train_ds.map(format_grpo, remove_columns=raw_ds.column_names)
 training_args = GRPOConfig(
     output_dir=OUTPUT_DIR,
     hub_model_id=HF_REPO_ID,
+    push_to_hub=True,
+    hub_strategy="every_save",
     num_train_epochs=1,
     per_device_train_batch_size=1,
     gradient_accumulation_steps=4,
