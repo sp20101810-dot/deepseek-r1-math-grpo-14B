@@ -18,7 +18,7 @@ OUTPUT_DIR = "./outputs/r1-sft-14b"
 HF_REPO_ID = "sp20101810-dot/deepseek-r1-math-sft-r1-14B"
 PUSH_TO_HUB = True                       # Saves Round 1 LoRA adapter for Round 2 GRPO
 
-MAX_LENGTH = 2048
+MAX_LENGTH = 1536
 BATCH_SIZE = 1
 GRAD_ACCUM = 8
 LEARNING_RATE = 3e-5                     # Conservative LR to preserve R1 reasoning
@@ -53,7 +53,7 @@ model = AutoModelForCausalLM.from_pretrained(
     MODEL_ID,
     quantization_config=bnb_config,
     device_map="auto",
-    max_memory={0: "11GiB", 1: "13GiB"},
+    max_memory={0: "11.5GiB", 1: "10GiB"},
     torch_dtype=torch.float16,
     trust_remote_code=True,
 )
